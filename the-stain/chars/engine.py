@@ -128,10 +128,10 @@ def plate_image(name):
         _imgcache[name] = skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
     return _imgcache[name]
 _occcache = {}
-def occluder_image(name, depth):
-    q = round(depth / 0.06)
+def occluder_image(name, depth, bias=0.10):
+    q = round((depth - bias) / 0.06)
     if (name, q) not in _occcache:
-        P = Plate.get(name); a = P.occluder_alpha(q * 0.06)
+        P = Plate.get(name); a = P.occluder_alpha(q * 0.06, bias=0.0)
         if a.max() == 0: _occcache[(name, q)] = None
         else:
             rgba = np.dstack([P.rgb, a])
@@ -368,7 +368,9 @@ class Shot:
                 pen = SM.Pen(canvas, max(1.5, SM.STAND * s * 0.0118 * st["scale"]), (n, boil), z); draw_world_prop(pen, st, foot, s)
             canvas.restore()
             if st["occ"]:
-                oc = occluder_image(P.name, depth)
+                # a seated character seen from the front or side is not hidden by the near corner of their own chair back
+                own_chair = kind == "c" and st.get("sit", 0) > 0.5 and st.get("view") != "back"
+                oc = occluder_image(P.name, depth, 0.52 if own_chair else 0.10)
                 if oc is not None: canvas.drawImage(oc, 0, 0, samp, plate_paint()); draw_decals(depth)
         for fn in self.plate_hooks: fn(canvas, ctx)
         canvas.restore()

@@ -25,6 +25,7 @@ class Plate:
     def get(cls, name, sub=None):
         sub = sub or os.environ.get("STAIN_PLATES", ".")
         if sub == "." and not (os.path.exists(os.path.join(ROOT, "plates", name + ".jpg")) and os.path.exists(os.path.join(ROOT, "plates", "depth", name + ".png"))):
+            if os.environ.get("STAIN_STRICT"): raise FileNotFoundError("plate not rendered yet: " + name)
             sub = "preview"; print("  (preview plate for", name + ")")
         if (name, sub) not in cls._cache: cls._cache[(name, sub)] = cls(name, sub)
         return cls._cache[(name, sub)]

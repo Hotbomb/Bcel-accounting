@@ -38,9 +38,8 @@ LIGHTS = {   # continuity scene, shot, overrides
     "L0":  (0, "0A", dict(wine_stain=False, blood_drops=False, window="clean", cloth_on_table=True, champagne=False, wine_bottle=False, candles="none", glasses={k: "none" for k in ("martin", "dao", "do", "andy")}, bare=True)),
 }
 PLATES = ["H_L1", "O_L0", "B_L1", "A_L1", "E_L1", "W_L1", "D_L1", "N_L1",
-          "E_L2o", "W_L2o", "W_L2", "A_L2", "B_L2", "E_L2", "D_L2",
-          "A_L3", "D_L3", "F_L3", "E_L3",
-          "H_L4", "H_L4d", "R_L4", "A_L4c", "A_L4", "D_L4", "O_L4", "E_L4", "T_L4", "N_L2o", "N_L2", "N_L4"]
+          "E_L2o", "W_L2o", "W_L2", "A_L2", "B_L2", "E_L2", "D_L2", "N_L2", "A_L3", "D_L3", "F_L3",
+          "R_L4", "E_L4", "D_L4", "A_L4c", "A_L4", "O_L4", "N_L4", "T_L4"]      # the 27 plates the shots use
 
 def build(name):
     ang, light = name.split("_"); A = ANGLES[ang]; sn, shot, over = LIGHTS[light]

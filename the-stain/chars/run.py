@@ -29,7 +29,13 @@ def sheet(sids, n=6, scale=0.3, name=None, times=None):
 if __name__ == "__main__":
     a = sys.argv[1:]; opt = {k: a[a.index(k) + 1] for k in ("--sheet", "--scale", "--name", "--at") if k in a}
     sel = ids([x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in opt)])
-    if "--clip" in a:
+    if "--ready" in a:          # list the shots whose clip is missing and whose full-quality plates all exist
+        os.environ["STAIN_STRICT"] = "1"
+        for sid in sel:
+            if os.path.exists(os.path.join(ROOT, "clips", sid + ".mp4")): continue
+            try: SHOTS[sid](); print("READY", sid)
+            except FileNotFoundError: pass
+    elif "--clip" in a:
         for sid in sel:
             out = os.path.join(ROOT, "clips", sid + ".mp4")
             if os.path.exists(out) and "--force" not in a: continue
