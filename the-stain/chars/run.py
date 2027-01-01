@@ -32,13 +32,15 @@ if __name__ == "__main__":
     if "--ready" in a:          # list the shots whose clip is missing and whose full-quality plates all exist
         os.environ["STAIN_STRICT"] = "1"
         for sid in sel:
-            if os.path.exists(os.path.join(ROOT, "clips", sid + ".mp4")): continue
+            if os.path.exists(os.path.join(ROOT, CLIPS, sid + ".mp4")): continue
             try: SHOTS[sid](); print("READY", sid)
             except FileNotFoundError: pass
     elif "--clip" in a:
         for sid in sel:
-            out = os.path.join(ROOT, "clips", sid + ".mp4")
+            out = os.path.join(ROOT, CLIPS, sid + ".mp4"); os.makedirs(os.path.dirname(out), exist_ok=True)
             if os.path.exists(out) and "--force" not in a: continue
+            if LANG != "th" and not TL[sid]["lines"] and os.path.exists(os.path.join(ROOT, "clips", sid + ".mp4")):      # no dialogue: same picture as the Thai cut
+                import shutil; shutil.copy(os.path.join(ROOT, "clips", sid + ".mp4"), out); print(sid, "copied", flush=True); continue
             t = time.time(); S = SHOTS[sid](); S.render(out + ".tmp.mp4"); os.replace(out + ".tmp.mp4", out); print(sid, S.frames, "frames", round(time.time() - t), "s", flush=True)
     else:
         sheet(sel, int(opt.get("--sheet", 6)), float(opt.get("--scale", 0.3)), opt.get("--name"), [float(x) for x in opt["--at"].split(",")] if "--at" in opt else None)

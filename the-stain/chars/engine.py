@@ -10,8 +10,10 @@ from plate import Plate
 import stickman as SM
 
 FPS = 24; FW, FH = 1080, 1920
-TL = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "timeline.json")))}
-ORDER = [s["id"] for s in json.load(open(os.path.join(ROOT, "timeline.json")))]
+LANG = os.environ.get("STAIN_LANG", "th")       # "en": English voices (timeline_en.json), Thai subtitles; clips go to clips_en/
+TLFILE = "timeline_en.json" if LANG == "en" else "timeline.json"; CLIPS = "clips_en" if LANG == "en" else "clips"
+TL = {s["id"]: s for s in json.load(open(os.path.join(ROOT, TLFILE)))}
+ORDER = [s["id"] for s in json.load(open(os.path.join(ROOT, TLFILE)))]
 SEATS = {"martin": ((-0.55, 1.32), -math.pi / 2), "dao": ((-0.55, -0.52), math.pi / 2), "do": ((0.55, -0.52), math.pi / 2), "andy": ((1.58, 0.40), math.pi)}
 TABLE_Z = 0.778
 FONT = "/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf"
@@ -165,7 +167,7 @@ class Shot:
         self.caption_y = 1300; self.captions = True; self.cap_size = 100; self.flickers = []
         self.cap_events = []
         for l in self.lines:
-            ch = thai_chunks(l["th"]); tot = sum(base_len(c) for c in ch); t = l["start"]; span = max(0.3, l["end"] - l["start"])
+            ch = thai_chunks(l["th"]); tot = sum(base_len(c) for c in ch); t = l["start"]; span = max(0.3, l.get("cap_end", l["end"]) - l["start"])
             for c in ch:
                 d = span * base_len(c) / tot; self.cap_events.append((t, t + d, c)); t += d
         for i, (a, b, c) in enumerate(self.cap_events):   # hold each chunk until the next one of the same line (no flicker gaps)

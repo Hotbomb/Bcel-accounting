@@ -1,10 +1,10 @@
 # Full soundtrack from timeline.json -> audio/mix/full_mix.wav (+ stems). Also usable as the radio-play cut.
 import json, os, sys, numpy as np, soundfile as sf, subprocess
-EN = "--en" in sys.argv  # English dub: same mix, English voices from audio/vo_en/
+EN = "--en" in sys.argv  # English dub: same mix, English voices and line timings from timeline_en.json
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-tl = json.load(open(os.path.join(ROOT, "timeline.json")))
+tl = json.load(open(os.path.join(ROOT, "timeline_en.json" if EN else "timeline.json")))
 total = tl[-1]["start"] + tl[-1]["dur"]
 N = int(total * SR) + SR
 dlg, fx, amb, hum, mus = (np.zeros(N) for _ in range(5))
@@ -34,8 +34,7 @@ def T(sid, t=0.0): return by_id[sid]["start"] + t
 # ---------- dialogue ----------
 for s in tl:
     for l in s["lines"]:
-        f = l["file"].replace("audio/vo/", "audio/vo_en/") if EN else l["file"]
-        x = rms_norm(load(os.path.join(ROOT, f)), -20)
+        x = rms_norm(load(os.path.join(ROOT, l["file"])), -20 + l.get("gain", 0.0))      # "gain": the line's acting level (shouts louder, hushed lines quieter)
         if "os" in l["flags"]:
             x = filt(x, "low", 3500) * 0.6
         wet = fftconvolve(x, room_ir)[: len(x) + SR // 2]

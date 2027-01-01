@@ -10,6 +10,14 @@ The owner said: **"decide everything yourself and make the full film"**. No more
 - [x] All 59 clips rendered at full quality (16,428 frames, frame counts checked against the timeline)
 - [x] Final assembly: `output/the_stain_full.mp4`, `the_stain_part1/2/3.mp4`, Thai + English `.srt`, `cover.jpg`
 
+## English edition (owner's request, 2027-01-01): English voices, Thai subtitles
+- Files: `output/english/the_stain_full.mp4`, `the_stain_part1/2/3.mp4`, `the_stain_th.srt`, `the_stain_en.srt`. The Thai-voice edition in `output/` is kept.
+- Voices: free Microsoft English neural voices through edge-tts (Martin = Andrew, Dao = Ava, Andy = Christopher, Do = Brian). They are AI voices, not human actors.
+- Acting: every line has a direction in `scripts/gen_voices_en.py` (easy, up, warm, dry, hush, tense, scared, angry, shout, cold, grave, broken) that sets pace, pitch, level in the mix and a little processing (shouts are pushed, hushed lines are softer).
+- Timing: the picture is staged on the Thai line timings, so each English line starts where the Thai line started. Slow lines are not rushed; in 3E and 4E the following lines start a little later instead. `timeline_en.json` holds the English timings.
+- Subtitles: the burned-in captions are still the Thai script, word by word, now timed to the English voices and held long enough to read.
+- Rebuild: `python3 scripts/gen_voices_en.py && python3 scripts/mix_audio.py --en && STAIN_LANG=en scripts/render_clips.sh 4 && STAIN_LANG=en python3 scripts/finish.py`
+
 ## Decisions made for the owner
 - **Vertical 1080×1920, 24 fps**, characters on twos with line boil.
 - **Voices:** the acted Thai edge-tts voices from the 3D edition (free). No paid voice key was used. To redo with real or paid voices: replace `audio/vo/*.wav`, run `scripts/build_timeline.py`, re-render.
