@@ -27,11 +27,11 @@ while x < W:  # building silhouettes with lit windows
                 img[wy:wy + 10, wx:wx + 9] = c * rng.uniform(0.3, 0.9)
     x += bw + rng.integers(0, 30)
 img = gaussian_filter(img, (6, 6, 0))
-for _ in range(220):  # bokeh discs
-    cx, cy, r = rng.integers(0, W), rng.integers(H // 3, H), rng.integers(10, 38)
+for _ in range(260):  # small soft lights (the lens adds the real bokeh)
+    cx, cy, r = rng.integers(0, W), rng.integers(H // 3, H), rng.integers(3, 11)
     yy, xx = np.ogrid[:H, :W]; m = ((xx - cx) ** 2 + (yy - cy) ** 2) < r * r
     c = [np.array([1.0, 0.6, 0.25]), np.array([0.5, 0.7, 1.0]), np.array([1.0, 0.85, 0.6]), np.array([1, 0.3, 0.25])][rng.integers(4)]
-    img[m] += c * rng.uniform(0.15, 0.5)
+    img[m] += (c * 0.6 + 0.4 * np.array([1.0, 0.8, 0.6])) * rng.uniform(0.25, 0.7)
 save(np.clip(img, 0, 1), "city.png")
 
 # ---- decals (RGBA): wine stain, new dark stain, blood drops, cork scuff, bullet hole with cracks ----
