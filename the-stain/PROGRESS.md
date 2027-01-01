@@ -6,9 +6,9 @@ The owner said: **"decide everything yourself and make the full film"**. No more
 - [x] Script, timeline, Thai voices (free edge-tts), sound effects, hums, full soundtrack mix
 - [x] Character rig + animation engine
 - [x] All 59 shots written (Scenes 0–10 + credits) and checked on preview backgrounds
-- [ ] 31 full-quality background plates (render queue running; it skips finished plates)
-- [ ] Render all clips at full quality
-- [ ] Final assembly: full film, 3 TikTok parts, cover image
+- [x] 27 full-quality background plates (every plate the shots use)
+- [x] All 59 clips rendered at full quality (16,428 frames, frame counts checked against the timeline)
+- [x] Final assembly: `output/the_stain_full.mp4`, `the_stain_part1/2/3.mp4`, Thai + English `.srt`, `cover.jpg`
 
 ## Decisions made for the owner
 - **Vertical 1080×1920, 24 fps**, characters on twos with line boil.
@@ -20,7 +20,10 @@ The owner said: **"decide everything yourself and make the full film"**. No more
 ## What is simplified (said plainly)
 - Scene 6's 360° orbit is done by cutting around fixed camera angles, not a rendered orbit sequence.
 - Plates are 64 samples + denoise (the brief asked 256+): 256 took 25 minutes per plate on this machine with no GPU.
-- Small hand business (pocket touches, palm cut) reads only lightly at stickman scale.
+- Small hand business (pocket touches, palm cut, sleeve pull, the gun pickup in 8A) reads only lightly at stickman scale.
+- The watch/cuff detail on the body in 9A is small.
+- The full film is encoded with a bitrate ceiling so one file stays under GitHub's 100 MB limit; the three parts are higher quality.
+- Voices are free text-to-speech, and the song is a code-composed placeholder (see above).
 
 ## Where things live
 - Repo `hotbomb/bcel-accounting` (borrowed), folder `the-stain/`, branch `claude/modest-gauss-r44nhu`.
