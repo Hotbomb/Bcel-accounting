@@ -40,7 +40,8 @@ def card(n):
     d.text(((W - 140 - w1) / 2 + 0, 760), t1, font=f1, fill=(240, 238, 232)); d.text(((W - 140 - w2) / 2, 1010), t2, font=f2, fill=(200, 40, 44))
     p = f"{TMP}/card{n}.png"; im.save(p); return p
 
-PARTS = [(1, "0-0", "4A"), (2, "4A", "7A"), (3, "7A", None)]       # Sc 0-3 / Sc 4-6 / Sc 7-10 + credits
+# Part 1 ends on Dao's "ผลมันมาก่อนเหตุ" (end of 3E) as the brief asks, so Martin's 3-second 3F ("กูไม่อยู่แล้ว") opens Part 2.
+PARTS = [(1, "0-0", "3F"), (2, "3F", "7A"), (3, "7A", None)]       # Sc 0-3E / 3F + Sc 4-6 / Sc 7-10 + credits
 def parts(pic):
     CARD = 1.6
     for n, a, b in PARTS:

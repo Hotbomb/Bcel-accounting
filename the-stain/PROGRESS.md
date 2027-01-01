@@ -15,6 +15,7 @@ The owner said: **"decide everything yourself and make the full film"**. No more
 - **Voices:** the acted Thai edge-tts voices from the 3D edition (free). No paid voice key was used. To redo with real or paid voices: replace `audio/vo/*.wav`, run `scripts/build_timeline.py`, re-render.
 - **Song:** the code-composed placeholder (`scripts/compose_song.py`). The hums are cut from it. Swap `assets/song.wav` for the real song and re-run `make_hums.sh` + `mix_audio.py`.
 - **Exports:** full film + three TikTok parts + Thai and English .srt + cover.
+- **Part cuts:** Part 1 ends on Dao's "ผลมันมาก่อนเหตุ" (end of shot 3E), as the brief asks. That puts Martin's 3-second shot 3F ("กูไม่อยู่แล้ว") at the start of Part 2. Part 2 ends on "ตอนนี้ไม่มีใครเชื่อใครแล้ว". Part 3 is Scenes 7–10 plus the credits.
 - Thai dialogue words are untouched. "!" and "?" are dropped from the on-screen captions only (the Thai font has no such glyphs).
 
 ## What is simplified (said plainly)
