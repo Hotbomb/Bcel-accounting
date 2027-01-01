@@ -45,10 +45,11 @@ def parts(pic):
     CARD = 1.6
     for n, a, b in PARTS:
         t0 = BY[a]["start"]; t1 = BY[b]["start"] if b else TL[-1]["start"] + TL[-1]["dur"]; d = t1 - t0
+        mr = min(2600, int(90e6 * 8 / (d + CARD) / 1000) - 170)      # bitrate ceiling that keeps the file under GitHub's 100 MB limit
         fc = (f"[0:v]fps={FPS},format=yuv420p,fade=t=out:st={CARD - 0.3}:d=0.3[c];[1:v]{GRAIN},format=yuv420p,setpts=PTS-STARTPTS[v1];[c][v1]concat=n=2:v=1:a=0[v];"
               f"[2:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={d - 0.5}:d=0.5,adelay={int(CARD * 1000)}|{int(CARD * 1000)}[a]")
         ff("-loop", "1", "-t", str(CARD), "-i", card(n), "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", pic, "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", MIX,
-           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", PRESET, "-crf", "21", "-maxrate", "2600k", "-bufsize", "7800k", "-pix_fmt", "yuv420p",
+           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", PRESET, "-crf", "21", "-maxrate", f"{mr}k", "-bufsize", f"{mr * 3}k", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"output/the_stain_part{n}.mp4")
 
 def srt_time(t):
