@@ -10,6 +10,7 @@ TMP = "renders/finish"; os.makedirs(TMP, exist_ok=True); os.makedirs("output", e
 TH = "/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf"; LAT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 GRAIN = "noise=alls=4:allf=t"                       # light grain over everything
 MIX = "audio/mix/full_mix.wav"
+PRESET = os.environ.get("STAIN_PRESET", "slow")           # STAIN_PRESET=ultrafast for a quick test encode
 def run(cmd): subprocess.check_call(cmd)
 def ff(*a): run(["ffmpeg", "-y", "-loglevel", "error", *a])
 
@@ -28,7 +29,7 @@ def picture():
 
 def full(pic):
     # one file must stay under GitHub's 100 MB limit: quality-based encode with a bitrate ceiling
-    ff("-i", pic, "-i", MIX, "-vf", GRAIN, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "1150k", "-bufsize", "4600k", "-pix_fmt", "yuv420p",
+    ff("-i", pic, "-i", MIX, "-vf", GRAIN, "-c:v", "libx264", "-preset", PRESET, "-crf", "23", "-maxrate", "1150k", "-bufsize", "4600k", "-pix_fmt", "yuv420p",
        "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", "output/the_stain_full.mp4")
 
 def card(n):
@@ -47,7 +48,7 @@ def parts(pic):
         fc = (f"[0:v]fps={FPS},format=yuv420p,fade=t=out:st={CARD - 0.3}:d=0.3[c];[1:v]{GRAIN},format=yuv420p,setpts=PTS-STARTPTS[v1];[c][v1]concat=n=2:v=1:a=0[v];"
               f"[2:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={d - 0.5}:d=0.5,adelay={int(CARD * 1000)}|{int(CARD * 1000)}[a]")
         ff("-loop", "1", "-t", str(CARD), "-i", card(n), "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", pic, "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", MIX,
-           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "2600k", "-bufsize", "7800k", "-pix_fmt", "yuv420p",
+           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", PRESET, "-crf", "21", "-maxrate", "2600k", "-bufsize", "7800k", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"output/the_stain_part{n}.mp4")
 
 def srt_time(t):
